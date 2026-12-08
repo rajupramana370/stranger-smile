@@ -9,11 +9,12 @@ no network.
 import os
 
 SENTENCE = (
-    "You are somebody's reason to smile at their phone today, "
-    "even if neither of you has noticed it yet."
+    "Somewhere right now, someone is telling a story about you, "
+    "and in their telling, you're the kind part."
 )
 
 FORBIDDEN = ("http://", "https://", "www.")
+ENDERS = (".", "!", "?")
 
 
 def build_sentence() -> str:
@@ -23,7 +24,7 @@ def build_sentence() -> str:
         raise ValueError("sentence must not be blank")
     if not 1 <= len(sentence) <= 280:
         raise ValueError(f"sentence is {len(sentence)} characters, outside 1-280")
-    if sentence.count(".") != 1 or not sentence.endswith("."):
+    if sum(sentence.count(mark) for mark in ENDERS) != 1 or not sentence.endswith("."):
         raise ValueError("entry must be exactly one sentence")
     if any(token in sentence for token in FORBIDDEN):
         raise ValueError("entry must not contain links")
